@@ -1,0 +1,21 @@
+{
+  "temperature": [
+    { "year": 1880, "anomaly": -0.2 },
+    { "year": 1900, "anomaly": -0.1 },
+    { "year": 1920, "anomaly": 0.0 },
+    { "year": 1940, "anomaly": 0.1 },
+    { "year": 1960, "anomaly": 0.2 },
+    { "year": 1980, "anomaly": 0.4 },
+    { "year": 2000, "anomaly": 0.6 },
+    { "year": 2020, "anomaly": 0.9 }
+  ],
+  "co2": [
+    { "year": 1960, "ppm": 317 },
+    { "year": 1970, "ppm": 326 },
+    { "year": 1980, "ppm": 339 },
+    { "year": 1990, "ppm": 354 },
+    { "year": 2000, "ppm": 369 },
+    { "year": 2010, "ppm": 390 },
+    { "year": 2020, "ppm": 414 }
+  ]
+}

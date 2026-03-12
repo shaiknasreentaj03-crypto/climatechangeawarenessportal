@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solutions to Climate Change - Climate Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* Header & Navbar */
+        header {
+            background: #1b5e20;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        nav a:hover, nav a.active {
+            background: #2e7d32;
+        }
+        .btn-login {
+            background: #ffb300;
+            color: #1b5e20 !important;
+            font-weight: bold;
+        }
+        /* Footer */
+        footer {
+            background: #1b5e20;
+            color: white;
+            padding: 40px 20px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        .footer-col {
+            flex: 1 1 200px;
+        }
+        .footer-col h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #ffb300;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        .footer-col ul {
+            list-style: none;
+        }
+        .footer-col li {
+            margin-bottom: 8px;
+        }
+        .footer-col a {
+            color: white;
+            text-decoration: none;
+        }
+        .social-icons span {
+            background: #2e7d32;
+            padding: 8px 12px;
+            border-radius: 4px;
+            margin: 0 5px;
+            display: inline-block;
+        }
+        .copyright {
+            border-top: 1px solid #6a9c6a;
+            padding-top: 20px;
+            font-size: 0.9rem;
+        }
+        /* Hero Section */
+        .solutions-hero {
+            height: 50vh;
+            background-image: url('https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1440&q=80');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 40, 0, 0.65);
+        }
+        .hero-content {
+            position: relative;
+            color: white;
+            max-width: 800px;
+            padding: 20px;
+        }
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+        .hero-content p {
+            font-size: 1.5rem;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+        }
+        /* Intro Section */
+        .intro {
+            background: #f0f7f4;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        .intro h2 {
+            font-size: 2.5rem;
+            color: #1b5e20;
+            border-bottom: 4px solid #1b5e20;
+            display: inline-block;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        .intro p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #2d2d2d;
+        }
+        /* Filter Buttons */
+        .filter-section {
+            background: white;
+            padding: 40px 20px 0;
+            text-align: center;
+        }
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        .filter-btn {
+            background: transparent;
+            border: 2px solid #2e7d32;
+            color: #2e7d32;
+            padding: 10px 25px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: #2e7d32;
+            color: white;
+        }
+        /* Solutions Grid */
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            padding: 40px 20px 60px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        .solution-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0,40,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        .solution-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,60,0,0.2);
+        }
+        .solution-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-bottom: 5px solid #2e7d32;
+            transition: opacity 0.3s;
+        }
+        .solution-card:hover img {
+            opacity: 0.9;
+        }
+        .solution-card .card-content {
+            padding: 25px 20px;
+        }
+        .solution-card h3 {
+            font-size: 1.8rem;
+            color: #1b5e20;
+            margin-bottom: 10px;
+        }
+        .solution-card p {
+            color: #555;
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+        .solution-card .badge {
+            display: inline-block;
+            background: #e3f2fd;
+            color: #1565c0;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        /* Call to Action */
+        .cta {
+            background: #e3f2fd;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        .cta h2 {
+            font-size: 2.5rem;
+            color: #0d47a1;
+            margin-bottom: 20px;
+        }
+        .cta p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        .cta .btn {
+            background: #1b5e20;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            display: inline-block;
+            transition: background 0.3s;
+        }
+        .cta .btn:hover {
+            background: #2e7d32;
+        }
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.7);
+            backdrop-filter: blur(5px);
+        }
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 800px;
+            box-shadow: 0 20px 40px rgba(0,40,0,0.3);
+            position: relative;
+            animation: modalFadeIn 0.4s;
+        }
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 32px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+            transition: color 0.2s;
+        }
+        .close:hover,
+        .close:focus {
+            color: #1b5e20;
+        }
+        .modal-body {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .modal-image {
+            flex: 1 1 300px;
+        }
+        .modal-image img {
+            width: 100%;
+            border-radius: 12px;
+            border: 3px solid #2e7d32;
+        }
+        .modal-text {
+            flex: 1 1 300px;
+        }
+        .modal-text h2 {
+            font-size: 2.2rem;
+            color: #1b5e20;
+            margin-bottom: 15px;
+        }
+        .modal-text .modal-category {
+            display: inline-block;
+            background: #e3f2fd;
+            color: #1565c0;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        .modal-text .detailed-description {
+            font-size: 1.1rem;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .modal-text .key-facts {
+            background: #f0f7f4;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 5px solid #2e7d32;
+        }
+        .modal-text .key-facts h4 {
+            font-size: 1.3rem;
+            color: #1b5e20;
+            margin-bottom: 10px;
+        }
+        .modal-text .key-facts ul {
+            list-style: disc;
+            padding-left: 20px;
+            color: #2d2d2d;
+        }
+        .modal-text .key-facts li {
+            margin-bottom: 8px;
+        }
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .filter-buttons { gap: 10px; }
+            .filter-btn { padding: 8px 18px; }
+            .modal-content { margin: 10% auto; padding: 20px; }
+            .modal-body { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">ClimatePortal</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="causes.html">Causes</a></li>
+                <li><a href="effects.html">Effects</a></li>
+                <li><a href="solutions.html" class="active">Solutions</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="auth/login.html" class="btn-login">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="solutions-hero">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1>Solutions to Climate Change</h1>
+                <p>Practical actions for a sustainable future</p>
+            </div>
+        </section>
+
+        <!-- Intro -->
+        <section class="intro">
+            <div class="container">
+                <h2>We Have the Power to Change</h2>
+                <p>From individual lifestyle changes to global policy shifts, there are many ways to reduce emissions and build resilience. Here are some of the most impactful solutions. Click on any card to learn more.</p>
+            </div>
+        </section>
+
+        <!-- Filter Buttons -->
+        <section class="filter-section">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All Solutions</button>
+                <button class="filter-btn" data-filter="energy">Clean Energy</button>
+                <button class="filter-btn" data-filter="transport">Transport</button>
+                <button class="filter-btn" data-filter="conservation">Conservation</button>
+                <button class="filter-btn" data-filter="policy">Policy</button>
+                <button class="filter-btn" data-filter="individual">Individual</button>
+            </div>
+        </section>
+
+        <!-- Solutions Grid -->
+        <section class="solutions-grid" id="solutionsGrid">
+            <!-- Solution 1 - Solar Power (Energy) -->
+            <div class="solution-card" data-id="1" data-category="energy">
+                <img src="images\solar.jpg" alt="Solar panels">
+                <div class="card-content">
+                    <h3>Solar Power</h3>
+                    <p>Harnessing the sun's energy through photovoltaic panels reduces reliance on fossil fuels.</p>
+                    <span class="badge">Clean Energy</span>
+                </div>
+            </div>
+            <!-- Solution 2 - Wind Energy (Energy) -->
+            <div class="solution-card" data-id="2" data-category="energy">
+                <img src="images\wind turbines.jpg" alt="Wind turbines">
+                <div class="card-content">
+                    <h3>Wind Energy</h3>
+                    <p>Wind farms generate electricity without emissions, and costs have fallen dramatically.</p>
+                    <span class="badge">Clean Energy</span>
+                </div>
+            </div>
+            <!-- Solution 3 - Electric Vehicles (Transport) -->
+            <div class="solution-card" data-id="3" data-category="transport">
+                <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Electric car charging">
+                <div class="card-content">
+                    <h3>Electric Vehicles</h3>
+                    <p>Switching to EVs eliminates tailpipe emissions and can be powered by renewables.</p>
+                    <span class="badge">Transport</span>
+                </div>
+            </div>
+            <!-- Solution 4 - Reforestation (Conservation) -->
+            <div class="solution-card" data-id="4" data-category="conservation">
+                <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Planting trees">
+                <div class="card-content">
+                    <h3>Reforestation</h3>
+                    <p>Planting trees absorbs CO₂, restores ecosystems, and supports biodiversity.</p>
+                    <span class="badge">Conservation</span>
+                </div>
+            </div>
+            <!-- Solution 5 - Energy Efficiency (Individual) -->
+            <div class="solution-card" data-id="5" data-category="individual">
+                <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="LED bulb">
+                <div class="card-content">
+                    <h3>Energy Efficiency</h3>
+                    <p>LED lighting, efficient appliances, and better insulation reduce energy use.</p>
+                    <span class="badge">Individual</span>
+                </div>
+            </div>
+            <!-- Solution 6 - Carbon Pricing (Policy) -->
+            <div class="solution-card" data-id="6" data-category="policy">
+                <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Coins and calculator">
+                <div class="card-content">
+                    <h3>Carbon Pricing</h3>
+                    <p>Putting a price on carbon encourages businesses to reduce emissions.</p>
+                    <span class="badge">Policy</span>
+                </div>
+            </div>
+            <!-- Solution 7 - Public Transit (Transport) -->
+            <div class="solution-card" data-id="7" data-category="transport">
+                <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Bus">
+                <div class="card-content">
+                    <h3>Public Transportation</h3>
+                    <p>Buses, trains, and subways move people efficiently with lower emissions per capita.</p>
+                    <span class="badge">Transport</span>
+                </div>
+            </div>
+            <!-- Solution 8 - Plant-Based Diet (Individual) -->
+            <div class="solution-card" data-id="8" data-category="individual">
+                <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Vegetables">
+                <div class="card-content">
+                    <h3>Plant-Based Diet</h3>
+                    <p>Reducing meat consumption lowers methane emissions and land use.</p>
+                    <span class="badge">Individual</span>
+                </div>
+            </div>
+            <!-- Solution 9 - Hydropower (Energy) -->
+            <div class="solution-card" data-id="9" data-category="energy">
+                <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Hydroelectric dam">
+                <div class="card-content">
+                    <h3>Hydropower</h3>
+                    <p>Dams and run-of-river systems provide renewable electricity, though with ecological considerations.</p>
+                    <span class="badge">Clean Energy</span>
+                </div>
+            </div>
+            <!-- Solution 10 - Geothermal (Energy) -->
+            <div class="solution-card" data-id="10" data-category="energy">
+                <img src="https://images.unsplash.com/photo-1573655349936-de6bed86f839?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Geothermal plant">
+                <div class="card-content">
+                    <h3>Geothermal Energy</h3>
+                    <p>Tapping Earth's heat for electricity and heating provides steady, low-carbon power.</p>
+                    <span class="badge">Clean Energy</span>
+                </div>
+            </div>
+            <!-- Solution 11 - Recycling (Individual) -->
+            <div class="solution-card" data-id="11" data-category="individual">
+                <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Recycling bins">
+                <div class="card-content">
+                    <h3>Recycling & Circular Economy</h3>
+                    <p>Reducing waste and reusing materials cuts emissions from production.</p>
+                    <span class="badge">Individual</span>
+                </div>
+            </div>
+            <!-- Solution 12 - Electric Public Transport (Transport) -->
+            <div class="solution-card" data-id="12" data-category="transport">
+                <img src="https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Electric tram">
+                <div class="card-content">
+                    <h3>Electric Public Transport</h3>
+                    <p>Electrifying buses and trains further reduces emissions from transit.</p>
+                    <span class="badge">Transport</span>
+                </div>
+            </div>
+            <!-- Solution 13 - Forest Protection (Conservation) -->
+            <div class="solution-card" data-id="13" data-category="conservation">
+                <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Rainforest">
+                <div class="card-content">
+                    <h3>Forest Protection</h3>
+                    <p>Preserving existing forests keeps carbon stored and protects biodiversity.</p>
+                    <span class="badge">Conservation</span>
+                </div>
+            </div>
+            <!-- Solution 14 - Green Building (Conservation) -->
+            <div class="solution-card" data-id="14" data-category="conservation">
+                <img src="images\GreenHouse.webp" alt="Green roof">
+                <div class="card-content">
+                    <h3>Green Buildings</h3>
+                    <p>Energy-efficient design, green roofs, and sustainable materials reduce emissions.</p>
+                    <span class="badge">Conservation</span>
+                </div>
+            </div>
+            <!-- Solution 15 - Climate Policy (Policy) -->
+            <div class="solution-card" data-id="15" data-category="policy">
+                <img src="images\government.jpg" alt="Government building">
+                <div class="card-content">
+                    <h3>International Agreements</h3>
+                    <p>Global cooperation like the Paris Agreement sets targets and drives action.</p>
+                    <span class="badge">Policy</span>
+                </div>
+            </div>
+            <!-- Solution 16 - Nuclear Power (Energy) -->
+            <div class="solution-card" data-id="16" data-category="energy">
+                <img src="images\nuclear-power-plant.webp" alt="Nuclear plant">
+                <div class="card-content">
+                    <h3>Nuclear Power</h3>
+                    <p>Low-carbon baseload electricity, though with waste and safety concerns.</p>
+                    <span class="badge">Clean Energy</span>
+                </div>
+            </div>
+            <!-- Solution 17 - Regenerative Agriculture (Conservation) -->
+            <div class="solution-card" data-id="17" data-category="conservation">
+                <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Farm field">
+                <div class="card-content">
+                    <h3>Regenerative Agriculture</h3>
+                    <p>Practices like no-till farming and cover cropping sequester carbon in soil.</p>
+                    <span class="badge">Conservation</span>
+                </div>
+            </div>
+            <!-- Solution 18 - Sustainable Fashion (Individual) -->
+            <div class="solution-card" data-id="18" data-category="individual">
+                <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Clothes">
+                <div class="card-content">
+                    <h3>Sustainable Fashion</h3>
+                    <p>Choosing quality, second-hand, and eco-friendly clothing reduces textile emissions.</p>
+                    <span class="badge">Individual</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="cta">
+            <div class="container">
+                <h2>Start Making a Difference Today</h2>
+                <p>Every action counts. Explore our resources to learn how you can contribute to a healthier planet.</p>
+                <a href="dashboard.html" class="btn">View Climate Data</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>ClimatePortal</h4>
+                <p>Empowering change through knowledge and action since 2015.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="causes.html">Causes</a></li>
+                    <li><a href="effects.html">Effects</a></li>
+                    <li><a href="solutions.html">Solutions</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <span>FB</span>
+                    <span>TW</span>
+                    <span>IG</span>
+                    <span>LI</span>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 Climate Portal. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Modal for detailed info -->
+    <div id="solutionModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modalImage" src="" alt="Solution image">
+                </div>
+                <div class="modal-text">
+                    <h2 id="modalTitle"></h2>
+                    <span class="modal-category" id="modalCategory"></span>
+                    <div class="detailed-description" id="modalDescription"></div>
+                    <div class="key-facts" id="modalFacts">
+                        <h4>Key Facts</h4>
+                        <ul id="factsList"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // ---------- Filtering ----------
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const cards = document.querySelectorAll('.solution-card');
+
+            function filterCards(category) {
+                cards.forEach(card => {
+                    const cardCategory = card.getAttribute('data-category');
+                    if (category === 'all' || cardCategory === category) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            }
+
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    filterButtons.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    const filterValue = this.getAttribute('data-filter');
+                    filterCards(filterValue);
+                });
+            });
+
+            // ---------- Modal with detailed information ----------
+            // Detailed data for each solution (index corresponds to data-id - 1)
+            const solutionsDetails = [
+                {
+                    id: 1,
+                    title: "Solar Power",
+                    category: "Clean Energy",
+                    shortDesc: "Harnessing the sun's energy through photovoltaic panels reduces reliance on fossil fuels.",
+                    detailedDesc: "Solar power is one of the fastest-growing renewable energy sources. Photovoltaic (PV) panels convert sunlight directly into electricity, while concentrated solar power (CSP) uses mirrors to generate heat. Solar energy is abundant, widely available, and produces no greenhouse gas emissions during operation. Costs have plummeted by over 80% in the last decade.",
+                    facts: [
+                        "Solar PV capacity worldwide exceeded 1 TW in 2022.",
+                        "A typical residential system can save 3-4 tons of CO₂ annually.",
+                        "Solar panels have a lifespan of 25-30 years."
+                    ],
+                    imageUrl:"images\solar.jpg"
+                },
+                {
+                    id: 2,
+                    title: "Wind Energy",
+                    category: "Clean Energy",
+                    detailedDesc: "Wind turbines convert kinetic energy from wind into electricity. Onshore and offshore wind farms are now cost-competitive with fossil fuels. Modern turbines are highly efficient, and wind power is one of the cleanest energy sources.",
+                    facts: [
+                        "Global wind capacity reached 900 GW in 2022.",
+                        "A single large turbine can power 1,500 homes.",
+                        "Offshore wind has higher capacity factors due to stronger winds."
+                    ],
+                    imageUrl: "images\wind turbines.jpg"
+                },
+                {
+                    id: 3,
+                    title: "Electric Vehicles",
+                    category: "Transport",
+                    detailedDesc: "Electric vehicles (EVs) produce zero tailpipe emissions and are quieter than internal combustion engine vehicles. When charged with renewable electricity, their lifecycle emissions are dramatically lower. Battery technology is advancing rapidly, increasing range and reducing costs.",
+                    facts: [
+                        "EV sales exceeded 10 million in 2022.",
+                        "EVs are 2-3 times more energy-efficient than conventional cars.",
+                        "Battery costs have fallen by 90% since 2010."
+                    ],
+                    imageUrl: "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80"
+                },
+                {
+                    id: 4,
+                    title: "Reforestation",
+                    category: "Conservation",
+                    detailedDesc: "Planting trees on deforested or degraded land restores ecosystems, sequesters carbon, and improves water cycles. Reforestation is a natural climate solution that also supports biodiversity and local communities.",
+                    facts: [
+                        "Forests absorb about 2.6 billion tonnes of CO₂ annually.",
+                        "The Trillion Trees campaign aims to plant 1 trillion trees by 2050.",
+                        "Reforestation can also prevent soil erosion and regulate rainfall."
+                    ],
+                    imageUrl: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80"
+                },
+                {
+                    id: 5,
+                    title: "Energy Efficiency",
+                    category: "Individual",
+                    detailedDesc: "Improving energy efficiency means using less energy to perform the same tasks. Simple measures like LED bulbs, efficient appliances, insulation, and smart thermostats can significantly reduce household energy consumption and emissions.",
+                    facts: [
+                        "LEDs use 75% less energy than incandescent bulbs and last 25 times longer.",
+                        "Proper insulation can save up to 20% on heating/cooling costs.",
+                        "Energy efficiency could deliver over 40% of the emissions reductions needed by 2040."
+                    ],
+                    imageUrl: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80"
+                },
+                {
+                    id: 6,
+                    title: "Carbon Pricing",
+                    category: "Policy",
+                    detailedDesc: "Carbon pricing puts a monetary cost on emitting CO₂, incentivizing businesses and individuals to reduce their carbon footprint. It can be implemented as a carbon tax or a cap-and-trade system. Revenues can be used to fund green projects or returned to citizens.",
+                    facts: [
+                        "Over 60 carbon pricing initiatives have been implemented worldwide.",
+                        "Prices range from under $1 to over $130 per tonne of CO₂.",
+                        "Economists widely consider carbon pricing the most efficient way to cut emissions."
+                    ],
+                    imageUrl: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80"
+                },
+                {
+                    id: 7,
+                    title: "Public Transportation",
+                    category: "Transport",
+                    detailedDesc: "Buses, trains, trams, and subways can move large numbers of people with far lower emissions per passenger-kilometer than private cars. Investing in reliable, affordable public transit reduces traffic congestion and encourages sustainable urban development.",
+                    facts: [
+                        "A full bus can replace 40 cars on the road.",
+                        "Public transit produces 76% less CO₂ per passenger mile than a single-occupancy vehicle.",
+                        "Every $1 invested in public transit generates $4 in economic returns."
+                    ],
+                    imageUrl: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80"
+                },
+                {
+                    id: 8,
+                    title: "Plant-Based Diet",
+                    category: "Individual",
+                    detailedDesc: "Animal agriculture is a major source of methane and land use change. Shifting towards plant-based foods reduces your carbon footprint, conserves water, and spares land for nature. Even small reductions in meat consumption can have significant impacts.",
+                    facts: [
+                        "Livestock accounts for 14.5% of global greenhouse gas emissions.",
+                        "A vegan diet can reduce food-related emissions by up to 70%.",
+                        "Producing 1 kg of beef requires 15,000 liters of water."
+                    ],
+                    imageUrl: "https://images.unsplash.com/photo-1490645935967-10de6ba17061?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80"
+                },
+                {
+                    id: 9,
+                    title: "Hydropower",
+                    category: "Clean Energy",
+                    detailedDesc: "Hydropower generates electricity by using flowing water to spin turbines. It's a mature, low-cost renewable source that also provides water storage and flood control. However, large dams can disrupt ecosystems and displace communities, so careful planning is needed.",
+                    facts: [
+                        "Hydropower is the largest renewable electricity source, supplying 16% of global power.",
+                        "Pumped storage hydropower acts like a giant battery.",
+                        "Small-scale, run-of-river projects have lower environmental impact."
+                    ],
+                    imageUrl: "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80"
+                },
+                {
+                    id: 10,
+                    title: "Geothermal Energy",
+                    category: "Clean Energy",
+                    detailedDesc: "Geothermal energy taps heat from the Earth's interior to generate electricity or provide direct heating. It's a constant, reliable source available 24/7, with a small land footprint. Enhanced geothermal systems could greatly expand its potential.",
+                    facts: [
+                        "Geothermal power plants have capacity factors above 90%.",
+                        "Iceland gets 25% of its electricity and 90% of its heating from geothermal.",
+                        "Global geothermal capacity is about 16 GW, with huge untapped potential."
+                    ],
+                    imageUrl: "https://images.unsplash.com/photo-1573655349936-de6bed86f839?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80"
+                },
+                {
+                    id: 11,
+                    title: "Recycling & Circular Economy",
+                    category: "Individual",
+                    detailedDesc: "Moving from a linear 'take-make-dispose' economy to a circular one keeps materials in use, reducing the need for virgin resources and cutting emissions. Recycling, repairing, and reusing products are key actions individuals can take.",
+                    facts: [
+                        "Recycling aluminum saves 95% of the energy needed to produce new aluminum.",
+                        "The circular economy could reduce global CO₂ emissions by 39% by 2050.",
+                        "Only 9% of plastics ever produced have been recycled."
+                    ],
+                    imageUrl: "https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80"
+                },
+                {
+                    id: 12,
+                    title: "Electric Public Transport",
+                    category: "Transport",
+                    detailedDesc: "Electrifying buses, trams, and trains eliminates tailpipe emissions from public transit. Combined with renewable energy, it offers a zero-emission mobility solution. Many cities are transitioning to electric bus fleets.",
+                    facts: [
+                        "Electric buses have 50-70% lower lifecycle emissions than diesel buses.",
+                        "China has the largest fleet of electric buses, over 400,000.",
+                        "Electric trams and trains are already common in Europe."
+                    ],
+                    imageUrl: "https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80"
+                },
+                {
+                    id: 13,
+                    title: "Forest Protection",
+                    category: "Conservation",
+                    detailedDesc: "Preserving existing forests is one of the most effective ways to keep carbon out of the atmosphere. Forests store vast amounts of carbon in trees and soil, and they provide essential ecosystem services like clean water and habitat.",
+                    facts: [
+                        "Tropical deforestation accounts for about 8-10% of annual CO₂ emissions.",
+                        "Protected areas help safeguard biodiversity and carbon stocks.",
+                        "Indigenous peoples manage 25% of the world's land, holding 80% of its biodiversity."
+                    ],
+                    imageUrl: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80"
+                },
+                {
+                    id: 14,
+                    title: "Green Buildings",
+                    category: "Conservation",
+                    detailedDesc: "Green buildings incorporate energy-efficient design, sustainable materials, water conservation, and healthy indoor environments. Features like green roofs, passive solar design, and high-performance insulation reduce operational emissions.",
+                    facts: [
+                        "Buildings account for nearly 40% of global energy-related CO₂ emissions.",
+                        "LEED-certified buildings use 25% less energy on average.",
+                        "Green roofs can reduce cooling demand by up to 75%."
+                    ],
+                    imageUrl: "images\GreenHouse.webp"
+                },
+                {
+                    id: 15,
+                    title: "International Agreements",
+                    category: "Policy",
+                    detailedDesc: "Global cooperation is essential to tackle climate change. The Paris Agreement, signed by 196 parties, aims to limit warming to well below 2°C. Countries submit nationally determined contributions (NDCs) outlining their climate actions.",
+                    facts: [
+                        "The Paris Agreement was adopted in 2015 and entered into force in 2016.",
+                        "Current NDCs still put the world on track for ~2.5°C warming by 2100.",
+                        "Climate diplomacy includes COPs (Conferences of the Parties) held annually."
+                    ],
+                    imageUrl: "images\government.jpg"
+                },
+                {
+                    id: 16,
+                    title: "Nuclear Power",
+                    category: "Clean Energy",
+                    detailedDesc: "Nuclear power generates electricity through fission, producing low-carbon energy around the clock. It has a high energy density and small land footprint, but concerns about waste, safety, and cost persist. Advanced reactors and small modular reactors (SMRs) are being developed.",
+                    facts: [
+                        "Nuclear provides about 10% of the world's electricity.",
+                        "It avoids roughly 2.5 billion tonnes of CO₂ annually.",
+                        "Next-generation designs aim to be safer and produce less waste."
+                    ],
+                    imageUrl: "images\nuclear-power-plant.webp"
+                },
+                {
+                    id: 17,
+                    title: "Regenerative Agriculture",
+                    category: "Conservation",
+                    detailedDesc: "Regenerative agriculture focuses on restoring soil health, increasing biodiversity, and sequestering carbon. Practices include no-till farming, cover crops, crop rotation, and agroforestry. It can improve yields, water retention, and resilience to climate extremes.",
+                    facts: [
+                        "Soils hold three times more carbon than the atmosphere.",
+                        "Regenerative practices can sequester 0.5-2 tonnes of CO₂ per hectare annually.",
+                        "It also reduces the need for synthetic fertilizers."
+                    ],
+                    imageUrl: "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80"
+                },
+                {
+                    id: 18,
+                    title: "Sustainable Fashion",
+                    category: "Individual",
+                    detailedDesc: "The fashion industry is responsible for about 10% of global CO₂ emissions and significant water pollution. Choosing quality over quantity, buying second-hand, and supporting eco-friendly brands can reduce your wardrobe's footprint.",
+                    facts: [
+                        "Fast fashion produces more emissions than international flights and shipping combined.",
+                        "Extending a garment's life by nine months reduces its carbon footprint by 30%.",
+                        "Recycled polyester uses 59% less energy than virgin polyester."
+                    ],
+                    imageUrl: "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80"
+                }
+            ];
+
+            const modal = document.getElementById('solutionModal');
+            const modalImage = document.getElementById('modalImage');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalCategory = document.getElementById('modalCategory');
+            const modalDescription = document.getElementById('modalDescription');
+            const factsList = document.getElementById('factsList');
+            const closeBtn = document.querySelector('.close');
+
+            // Open modal when a solution card is clicked
+            cards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    const data = solutionsDetails.find(d => d.id === id);
+                    if (data) {
+                        modalImage.src = data.imageUrl;
+                        modalImage.alt = data.title;
+                        modalTitle.textContent = data.title;
+                        modalCategory.textContent = data.category;
+                        modalDescription.textContent = data.detailedDesc || data.shortDesc; // fallback
+                        // Populate facts list
+                        factsList.innerHTML = '';
+                        if (data.facts) {
+                            data.facts.forEach(fact => {
+                                const li = document.createElement('li');
+                                li.textContent = fact;
+                                factsList.appendChild(li);
+                            });
+                        } else {
+                            factsList.innerHTML = '<li>Additional facts coming soon.</li>';
+                        }
+                        modal.style.display = 'block';
+                    }
+                });
+            });
+
+            // Close modal when X is clicked
+            closeBtn.addEventListener('click', function() {
+                modal.style.display = 'none';
+            });
+
+            // Close modal when clicking outside the modal content
+            window.addEventListener('click', function(event) {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+
+            // Close modal with Escape key
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Escape' && modal.style.display === 'block') {
+                    modal.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

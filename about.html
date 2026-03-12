@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Climate Portal</title>
+    <style>
+        /* Base reset and global styles (minimal, for structure and responsiveness) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #ffffff;
+            color: #333333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* Responsive grid and flex helpers */
+        .grid-2, .grid-3, .grid-4 {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+        .grid-2 > * { flex: 1 1 300px; }
+        .grid-3 > * { flex: 1 1 280px; }
+        .grid-4 > * { flex: 1 1 220px; }
+        @media (max-width: 768px) {
+            .grid-2, .grid-3, .grid-4 { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header with inline styles -->
+    <header style="background: #1b5e20; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+        <div style="font-size: 24px; font-weight: bold; letter-spacing: 1px;">ClimatePortal</div>
+        <nav>
+            <ul style="display: flex; list-style: none; gap: 20px; flex-wrap: wrap;">
+                <li><a href="index.html" style="color: white; text-decoration: none; padding: 8px 12px; border-radius: 4px; transition: background 0.3s;">Home</a></li>
+                <li><a href="about.html" style="color: white; text-decoration: none; padding: 8px 12px; border-radius: 4px; background: #2e7d32; font-weight: bold;">About</a></li>
+                <li><a href="causes.html" style="color: white; text-decoration: none; padding: 8px 12px; border-radius: 4px; transition: background 0.3s;">Causes</a></li>
+                <li><a href="effects.html" style="color: white; text-decoration: none; padding: 8px 12px; border-radius: 4px; transition: background 0.3s;">Effects</a></li>
+                <li><a href="solutions.html" style="color: white; text-decoration: none; padding: 8px 12px; border-radius: 4px; transition: background 0.3s;">Solutions</a></li>
+                <li><a href="dashboard.html" style="color: white; text-decoration: none; padding: 8px 12px; border-radius: 4px; transition: background 0.3s;">Dashboard</a></li>
+                <li><a href="contact.html" style="color: white; text-decoration: none; padding: 8px 12px; border-radius: 4px; transition: background 0.3s;">Contact</a></li>
+                <li><a href="auth/login.html" style="background: #ffb300; color: #1b5e20; padding: 8px 20px; border-radius: 4px; text-decoration: none; font-weight: bold;">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Hero Section with inline background -->
+        <section style="height: 60vh; background-image: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?ixlib=rb-1.2.1&auto=format&fit=crop&w=1440&q=80'); background-size: cover; background-position: center; position: relative; display: flex; align-items: center; justify-content: center; text-align: center;">
+            <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 40, 0, 0.6);"></div>
+            <div style="position: relative; color: white; max-width: 800px; padding: 20px;">
+                <h1 style="font-size: 4rem; margin-bottom: 20px; text-shadow: 2px 2px 8px rgba(0,0,0,0.5);">About Climate Portal</h1>
+                <p style="font-size: 1.5rem; text-shadow: 1px 1px 4px rgba(0,0,0,0.5);">Empowering change through knowledge and action</p>
+            </div>
+        </section>
+
+        <!-- Who We Are Section -->
+        <section style="background: #f0f7f4; padding: 60px 20px;">
+            <div class="container">
+                <h2 style="font-size: 2.5rem; color: #1b5e20; border-bottom: 4px solid #1b5e20; display: inline-block; padding-bottom: 10px; margin-bottom: 40px;">Who We Are</h2>
+                <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center;">
+                    <div style="flex: 1 1 300px;">
+                        <p style="font-size: 1.2rem; color: #2d2d2d; margin-bottom: 20px;">Climate Portal is a dedicated platform created to raise awareness about climate change and its impact on our planet. We believe that informed individuals can drive the change needed to build a sustainable future.</p>
+                        <p style="font-size: 1.2rem; color: #2d2d2d;">Our team of researchers, educators, and activists work together to provide accurate data, insightful articles, and practical solutions for everyone.</p>
+                    </div>
+                    <div style="flex: 1 1 300px; display: flex; gap: 20px; justify-content: center;">
+                        <div style="background: white; padding: 30px 20px; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,40,0,0.1); text-align: center; width: 150px;">
+                            <div style="font-size: 3rem; font-weight: bold; color: #1b5e20;">10+</div>
+                            <div style="color: #1565c0; font-weight: 600;">Years</div>
+                        </div>
+                        <div style="background: white; padding: 30px 20px; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,40,0,0.1); text-align: center; width: 150px;">
+                            <div style="font-size: 3rem; font-weight: bold; color: #1b5e20;">50+</div>
+                            <div style="color: #1565c0; font-weight: 600;">Projects</div>
+                        </div>
+                        <div style="background: white; padding: 30px 20px; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,40,0,0.1); text-align: center; width: 150px;">
+                            <div style="font-size: 3rem; font-weight: bold; color: #1b5e20;">100+</div>
+                            <div style="color: #1565c0; font-weight: 600;">Partners</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission, Vision, Values -->
+        <section style="background: #ffffff; padding: 60px 20px;">
+            <div class="container">
+                <div class="grid-3">
+                    <div style="background: #e3f2fd; padding: 40px 30px; border-radius: 16px; box-shadow: 0 10px 25px rgba(21,101,192,0.15); text-align: center; border-bottom: 5px solid #1565c0;">
+                        <h3 style="font-size: 2rem; color: #0d47a1; margin-bottom: 20px;">Mission</h3>
+                        <p style="color: #1e3a5f; font-size: 1.1rem;">To democratize climate knowledge and empower every individual to take meaningful action.</p>
+                    </div>
+                    <div style="background: #e8f5e9; padding: 40px 30px; border-radius: 16px; box-shadow: 0 10px 25px rgba(46,125,50,0.15); text-align: center; border-bottom: 5px solid #2e7d32;">
+                        <h3 style="font-size: 2rem; color: #1b5e20; margin-bottom: 20px;">Vision</h3>
+                        <p style="color: #1e3a2f; font-size: 1.1rem;">A world where communities thrive in harmony with nature, resilient to climate challenges.</p>
+                    </div>
+                    <div style="background: #fff3e0; padding: 40px 30px; border-radius: 16px; box-shadow: 0 10px 25px rgba(255,145,0,0.15); text-align: center; border-bottom: 5px solid #ffb300;">
+                        <h3 style="font-size: 2rem; color: #bf6f00; margin-bottom: 20px;">Values</h3>
+                        <p style="color: #5f3e00; font-size: 1.1rem;">Integrity, collaboration, innovation, and unwavering commitment to science.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- History Timeline -->
+        <section style="background: #f0f7f4; padding: 60px 20px;">
+            <div class="container">
+                <h2 style="font-size: 2.5rem; color: #1b5e20; border-bottom: 4px solid #1b5e20; display: inline-block; padding-bottom: 10px; margin-bottom: 40px;">Our Journey</h2>
+                <div style="display: flex; flex-wrap: wrap; gap: 30px; justify-content: center;">
+                    <div style="flex: 1 1 220px; background: white; border-radius: 12px; padding: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); border-left: 6px solid #2e7d32;">
+                        <div style="font-size: 2rem; font-weight: bold; color: #2e7d32; margin-bottom: 10px;">2015</div>
+                        <p style="color: #333;">Founded by a group of environmental scientists who saw the need for accessible climate education.</p>
+                    </div>
+                    <div style="flex: 1 1 220px; background: white; border-radius: 12px; padding: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); border-left: 6px solid #2e7d32;">
+                        <div style="font-size: 2rem; font-weight: bold; color: #2e7d32; margin-bottom: 10px;">2017</div>
+                        <p style="color: #333;">Launched our first community outreach program, reaching over 10,000 students.</p>
+                    </div>
+                    <div style="flex: 1 1 220px; background: white; border-radius: 12px; padding: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); border-left: 6px solid #2e7d32;">
+                        <div style="font-size: 2rem; font-weight: bold; color: #2e7d32; margin-bottom: 10px;">2019</div>
+                        <p style="color: #333;">Developed the first interactive climate dashboard with real-time global data.</p>
+                    </div>
+                    <div style="flex: 1 1 220px; background: white; border-radius: 12px; padding: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); border-left: 6px solid #2e7d32;">
+                        <div style="font-size: 2rem; font-weight: bold; color: #2e7d32; margin-bottom: 10px;">2021</div>
+                        <p style="color: #333;">Expanded globally with partnerships in over 20 countries across five continents.</p>
+                    </div>
+                    <div style="flex: 1 1 220px; background: white; border-radius: 12px; padding: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); border-left: 6px solid #2e7d32;">
+                        <div style="font-size: 2rem; font-weight: bold; color: #2e7d32; margin-bottom: 10px;">2023</div>
+                        <p style="color: #333;">Launched the Climate Action Fund, supporting grassroots initiatives worldwide.</p>
+                    </div>
+                    <div style="flex: 1 1 220px; background: white; border-radius: 12px; padding: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); border-left: 6px solid #2e7d32;">
+                        <div style="font-size: 2rem; font-weight: bold; color: #2e7d32; margin-bottom: 10px;">2025</div>
+                        <p style="color: #333;">Continuing to empower communities with knowledge and tools for climate action.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section (8 members) -->
+        <section style="background: #ffffff; padding: 60px 20px;">
+            <div class="container">
+                <h2 style="font-size: 2.5rem; color: #1b5e20; border-bottom: 4px solid #1b5e20; display: inline-block; padding-bottom: 10px; margin-bottom: 40px;">Meet Our Team</h2>
+                <div class="grid-4">
+                    <!-- Member 1 -->
+                    <div style="background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 15px 30px rgba(0,40,0,0.1); transition: transform 0.3s;">
+                        <img src="images\shaik.nasreen taj.jpeg" alt="Shaik.Nasreen taj" style="width: 100%; height: 280px; object-fit: cover; border-bottom: 5px solid #2e7d32;">
+                        <div style="padding: 20px; text-align: center;">
+
+                            <h3 style="font-size: 1.5rem; color: #1b5e20; margin-bottom: 5px;">Shaik.Nasreen taj</h3>
+                            <p style="color: #1565c0; font-weight: 600;">Web creator</p>
+                        </div>
+                    </div>
+                    <!-- Member 2 -->
+                    <div style="background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 15px 30px rgba(0,40,0,0.1);">
+                        <img src="images\munsifa.jpeg" alt="Shaik.Munsifa" style="width: 100%; height: 280px; object-fit: cover; border-bottom: 5px solid #2e7d32;">
+                        <div style="padding: 20px; text-align: center;">
+                            <h3 style="font-size: 1.5rem; color: #1b5e20; margin-bottom: 5px;">Shaik.Munsifa</h3>
+                            <p style="color: #1565c0; font-weight: 600;">web designer</p>
+                        </div>
+                    </div>
+                    <!-- Member 3 -->
+                    <div style="background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 15px 30px rgba(0,40,0,0.1);">
+                        <img src="images\tasleem 2.jpeg" alt="Shaik.Tasleema kousar" style="width: 100%; height: 280px; object-fit: cover; border-bottom: 5px solid #2e7d32;">
+                        <div style="padding: 20px; text-align: center;">
+                            <h3 style="font-size: 1.5rem; color: #1b5e20; margin-bottom: 5px;">Shaik.Tasleema kousar</h3>
+                            <p style="color: #1565c0; font-weight: 600;">technology leader</p>
+                        </div>
+                    </div>
+                    <!-- Member 4 -->
+                    <div style="background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 15px 30px rgba(0,40,0,0.1);">
+                        <img src="images\jaiba.jpeg" alt="shaik.jaiba" style="width: 100%; height: 280px; object-fit: cover; border-bottom: 5px solid #2e7d32;">
+                        <div style="padding: 20px; text-align: center;">
+                            <h3 style="font-size: 1.5rem; color: #1b5e20; margin-bottom: 5px;">shaik.jaiba</h3>
+                            <p style="color: #1565c0; font-weight: 600;">data analyst</p>
+                        </div>
+                    </div>
+
+        <!-- Partners Section -->
+        <section style="background: #e3f2fd; padding: 60px 20px;">
+            <div class="container">
+                <h2 style="font-size: 2.5rem; color: #0d47a1; border-bottom: 4px solid #0d47a1; display: inline-block; padding-bottom: 10px; margin-bottom: 40px;">Our Partners</h2>
+                <div style="display: flex; flex-wrap: wrap; gap: 30px; justify-content: center; align-items: center;">
+                    <img src="images\unep.png" alt="UNEP" style="width: 150px; height: auto; filter: grayscale(20%); opacity: 0.9;">
+                    <img src="images\wwf.png" alt="WWF" style="width: 150px; height: auto; filter: grayscale(20%); opacity: 0.9;">
+                    <img src="images\greenpeace.png" alt="Greenpeace" style="width: 150px; height: auto; filter: grayscale(20%); opacity: 0.9;">
+                    <img src="images\nature conservency.png" alt="Nature Conservancy" style="width: 150px; height: auto; filter: grayscale(20%); opacity: 0.9;">
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- Map Section -->
+        <section style="background: #ffffff; padding: 60px 20px;">
+            <div class="container">
+                <h2 style="font-size: 2.5rem; color: #1b5e20; border-bottom: 4px solid #1b5e20; display: inline-block; padding-bottom: 10px; margin-bottom: 40px;">Find Us</h2>
+                <div style="width: 100%; height: 450px; border: 5px solid #2e7d32; border-radius: 24px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,40,0,0.2);">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.9663095343008!2d-73.98510768458428!3d40.74881797932791!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c259a9b3117469%3A0xd134e199a405a163!2sEmpire%20State%20Building!5e0!3m2!1sen!2sus!4v1615843911235!5m2!1sen!2sus" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+                <p style="text-align: center; margin-top: 30px; font-size: 1.2rem; color: #1565c0;">123 Green Avenue, Eco City, Earth - 12345</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer with inline styles -->
+    <footer style="background: #1b5e20; color: white; padding: 40px 20px 20px; text-align: center;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 30px; margin-bottom: 30px;">
+                <div style="flex: 1 1 200px;">
+                    <h4 style="font-size: 1.3rem; margin-bottom: 15px; border-bottom: 2px solid #ffb300; display: inline-block; padding-bottom: 5px;">ClimatePortal</h4>
+                    <p style="color: #d0e0d0;">Empowering change through knowledge and action since 2015.</p>
+                </div>
+                <div style="flex: 1 1 200px;">
+                    <h4 style="font-size: 1.3rem; margin-bottom: 15px;">Quick Links</h4>
+                    <ul style="list-style: none;">
+                        <li><a href="about.html" style="color: white; text-decoration: none; display: block; margin-bottom: 8px;">About</a></li>
+                        <li><a href="causes.html" style="color: white; text-decoration: none; display: block; margin-bottom: 8px;">Causes</a></li>
+                        <li><a href="contact.html" style="color: white; text-decoration: none; display: block; margin-bottom: 8px;">Contact</a></li>
+                    </ul>
+                </div>
+                <div style="flex: 1 1 200px;">
+                    <h4 style="font-size: 1.3rem; margin-bottom: 15px;">Follow Us</h4>
+                    <div style="display: flex; gap: 15px; justify-content: center;">
+                        <span style="background: #2e7d32; padding: 8px 12px; border-radius: 4px;">FB</span>
+                        <span style="background: #2e7d32; padding: 8px 12px; border-radius: 4px;">TW</span>
+                        <span style="background: #2e7d32; padding: 8px 12px; border-radius: 4px;">IG</span>
+                        <span style="background: #2e7d32; padding: 8px 12px; border-radius: 4px;">LI</span>
+                    </div>
+                </div>
+            </div>
+            <div style="border-top: 1px solid #6a9c6a; padding-top: 20px; font-size: 0.9rem;">
+                &copy; 2025 Climate Portal. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Small inline script for hover effects (optional) -->
+    <script>
+        // Just to demonstrate interactivity – can be removed
+        document.querySelectorAll('.grid-4 > div').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'scale(1.02)';
+                card.style.transition = 'transform 0.3s';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>

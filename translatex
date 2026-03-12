@@ -1,0 +1,12 @@
+.slide-menu {
+    position: fixed;
+    top: 0;
+    left: -250px; /* hidden off-screen */
+    width: 250px;
+    height: 100%;
+    background: #2e7d32;
+    transition: left 0.3s ease;
+}
+.slide-menu.open {
+    left: 0; /* slide in */
+}

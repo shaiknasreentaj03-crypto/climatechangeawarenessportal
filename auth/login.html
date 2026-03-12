@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Climate Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            min-height: 100vh;
+            display: flex;
+        }
+        /* Left side - image and branding */
+        .login-left {
+            flex: 1;
+            background: linear-gradient(rgba(27, 94, 32, 0.8), rgba(21, 101, 192, 0.8)), 
+                        url('https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .login-left h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+        .login-left p {
+            font-size: 1.2rem;
+            max-width: 400px;
+            line-height: 1.6;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+        }
+        .login-left .quote {
+            margin-top: 30px;
+            font-style: italic;
+            font-size: 1.1rem;
+            background: rgba(255,255,255,0.2);
+            padding: 15px 25px;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+        }
+        /* Right side - login form */
+        .login-right {
+            flex: 1;
+            background: #f9f9f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+        .login-form {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,40,0,0.2);
+            width: 100%;
+            max-width: 400px;
+            border-top: 5px solid #2e7d32;
+        }
+        .login-form h2 {
+            font-size: 2.2rem;
+            color: #1b5e20;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .login-form .subtitle {
+            text-align: center;
+            color: #1565c0;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2e7d32;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        .input-group input:focus {
+            border-color: #2e7d32;
+            outline: none;
+        }
+        .input-group.error input {
+            border-color: #d32f2f;
+        }
+        .error-message {
+            color: #d32f2f;
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+        .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0;
+        }
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #555;
+        }
+        .remember input {
+            width: 18px;
+            height: 18px;
+            accent-color: #2e7d32;
+        }
+        .forgot-link {
+            color: #1565c0;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+        .login-btn {
+            width: 100%;
+            background: #2e7d32;
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+        .login-btn:hover {
+            background: #1b5e20;
+        }
+        .signup-prompt {
+            text-align: center;
+            margin-top: 25px;
+            color: #555;
+        }
+        .signup-prompt a {
+            color: #1b5e20;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .signup-prompt a:hover {
+            text-decoration: underline;
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            .login-left { padding: 60px 20px; }
+            .login-left h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-left">
+        <h1>ClimatePortal</h1>
+        <p>Join the movement for a sustainable future. Access your dashboard to track progress and discover solutions.</p>
+        <div class="quote">
+            "The Earth is what we all have in common." — Wendell Berry
+        </div>
+    </div>
+    <div class="login-right">
+        <div class="login-form">
+            <h2>Welcome Back</h2>
+            <div class="subtitle">Log in to your account</div>
+            <form id="loginForm" novalidate>
+                <div class="input-group" id="emailGroup">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="you@example.com" required>
+                    <div class="error-message" id="emailError"></div>
+                </div>
+                <div class="input-group" id="passwordGroup">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                    <div class="error-message" id="passwordError"></div>
+                </div>
+                <div class="options">
+                    <label class="remember">
+                        <input type="checkbox" id="remember"> Remember me
+                    </label>
+                    <a href="forgot-password.html" class="forgot-link">Forgot password?</a>
+                </div>
+                <button type="submit" class="login-btn">Log In</button>
+                <p class="signup-prompt">
+                    Don't have an account? <a href="signup.html">Sign up</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Reset errors
+            document.getElementById('emailGroup').classList.remove('error');
+            document.getElementById('passwordGroup').classList.remove('error');
+            document.getElementById('emailError').textContent = '';
+            document.getElementById('passwordError').textContent = '';
+
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value.trim();
+            let isValid = true;
+
+            // Email validation
+            if (!email) {
+                document.getElementById('emailGroup').classList.add('error');
+                document.getElementById('emailError').textContent = 'Email is required';
+                isValid = false;
+            } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                document.getElementById('emailGroup').classList.add('error');
+                document.getElementById('emailError').textContent = 'Enter a valid email address';
+                isValid = false;
+            }
+
+            // Password validation
+            if (!password) {
+                document.getElementById('passwordGroup').classList.add('error');
+                document.getElementById('passwordError').textContent = 'Password is required';
+                isValid = false;
+            } else if (password.length < 6) {
+                document.getElementById('passwordGroup').classList.add('error');
+                document.getElementById('passwordError').textContent = 'Password must be at least 6 characters';
+                isValid = false;
+            }
+
+            if (isValid) {
+                // Demo login - normally would send to server
+                alert('Login successful (demo). Redirecting to dashboard...');
+                window.location.href = '../dashboard.html';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forgot Password - Climate Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            min-height: 100vh;
+            display: flex;
+            background-color: #f9f9f9;
+        }
+        /* Left side - image with overlay */
+        .forgot-left {
+            flex: 1;
+            background: linear-gradient(rgba(27, 94, 32, 0.8), rgba(21, 101, 192, 0.8)), 
+                        url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .forgot-left h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+        .forgot-left p {
+            font-size: 1.2rem;
+            max-width: 400px;
+            line-height: 1.6;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+        }
+        .forgot-left .quote {
+            margin-top: 30px;
+            font-style: italic;
+            font-size: 1.1rem;
+            background: rgba(255,255,255,0.2);
+            padding: 15px 25px;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+        }
+        /* Right side - form and steps */
+        .forgot-right {
+            flex: 1;
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+        .forgot-container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,40,0,0.2);
+            width: 100%;
+            max-width: 450px;
+            border-top: 5px solid #2e7d32;
+        }
+        .forgot-container h2 {
+            font-size: 2.2rem;
+            color: #1b5e20;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .forgot-container .subtitle {
+            text-align: center;
+            color: #1565c0;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+        /* Step-by-step guide */
+        .steps-guide {
+            background: #f0f7f4;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+        .steps-guide h3 {
+            color: #1b5e20;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        .step-number {
+            background: #2e7d32;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        .step-text {
+            color: #2d2d2d;
+            font-size: 1rem;
+        }
+        .step-text strong {
+            color: #1b5e20;
+        }
+        /* Form */
+        .input-group {
+            margin-bottom: 20px;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2e7d32;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        .input-group input:focus {
+            border-color: #2e7d32;
+            outline: none;
+        }
+        .input-group.error input {
+            border-color: #d32f2f;
+        }
+        .error-message {
+            color: #d32f2f;
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+        .success-message {
+            background: #e8f5e9;
+            border: 2px solid #2e7d32;
+            color: #1b5e20;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 500;
+        }
+        .reset-btn {
+            width: 100%;
+            background: #2e7d32;
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+        .reset-btn:hover {
+            background: #1b5e20;
+        }
+        .back-to-login {
+            text-align: center;
+            margin-top: 25px;
+        }
+        .back-to-login a {
+            color: #1b5e20;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .back-to-login a:hover {
+            text-decoration: underline;
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            .forgot-left { padding: 60px 20px; }
+            .forgot-left h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="forgot-left">
+        <h1>ClimatePortal</h1>
+        <p>Don't worry – we'll help you get back on track.</p>
+        <div class="quote">
+            "The Earth is what we all have in common." — Wendell Berry
+        </div>
+    </div>
+    <div class="forgot-right">
+        <div class="forgot-container" id="forgotContainer">
+            <h2>Forgot Password?</h2>
+            <div class="subtitle">Reset your password in a few steps</div>
+
+            <!-- Step-by-step guide (visible initially) -->
+            <div class="steps-guide" id="stepsGuide">
+                <h3>How to recover your account</h3>
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-text"><strong>Enter your email</strong> – Use the email associated with your account.</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-text"><strong>Check your inbox</strong> – We'll send you a password reset link.</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-text"><strong>Click the link</strong> – You'll be taken to a secure page to set a new password.</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-text"><strong>Create a new password</strong> – Choose a strong, unique password.</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-text"><strong>Log in</strong> – Use your new password to access your account.</div>
+                </div>
+            </div>
+
+            <!-- Email form -->
+            <form id="forgotForm">
+                <div class="input-group" id="emailGroup">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="you@example.com" required>
+                    <div class="error-message" id="emailError"></div>
+                </div>
+                <button type="submit" class="reset-btn">Send Reset Link</button>
+            </form>
+
+            <!-- Success message (hidden initially) -->
+            <div id="successMessage" class="success-message" style="display: none;">
+                <p style="font-size: 1.1rem; margin-bottom: 10px;">✓ Reset link sent!</p>
+                <p style="font-size: 0.95rem;">Please check your email (demo: link would be sent). Follow the steps above.</p>
+            </div>
+
+            <div class="back-to-login">
+                <a href="login.html">← Back to Login</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('forgotForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Reset error
+            document.getElementById('emailGroup').classList.remove('error');
+            document.getElementById('emailError').textContent = '';
+
+            const email = document.getElementById('email').value.trim();
+            let isValid = true;
+
+            // Validate email
+            if (!email) {
+                document.getElementById('emailGroup').classList.add('error');
+                document.getElementById('emailError').textContent = 'Email is required';
+                isValid = false;
+            } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                document.getElementById('emailGroup').classList.add('error');
+                document.getElementById('emailError').textContent = 'Enter a valid email address';
+                isValid = false;
+            }
+
+            if (isValid) {
+                // Hide form, show success message
+                document.getElementById('forgotForm').style.display = 'none';
+                document.getElementById('successMessage').style.display = 'block';
+                // Optionally, you could also hide the steps guide or leave it visible
+                // (we'll leave it visible as it's still helpful)
+            }
+        });
+    </script>
+</body>
+</html>

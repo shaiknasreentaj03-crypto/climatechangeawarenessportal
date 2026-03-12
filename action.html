@@ -1,0 +1,455 @@
+<?php
+session_start();
+if (!isset($_SESSION['user_id'])) {
+    header("Location: auth/login.php");
+    exit;
+}
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10 Climate Actions - Climate Portal</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #f0f7f4 0%, #e3f2fd 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        /* Header - same as main site */
+        header {
+            background: #1b5e20;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        nav a:hover, nav a.active {
+            background: #2e7d32;
+        }
+        .btn-logout {
+            background: #ffb300;
+            color: #1b5e20 !important;
+            font-weight: bold;
+        }
+        /* Main container with subtle nature background */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px;
+            flex: 1;
+            position: relative;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(3px);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,40,0,0.1);
+        }
+        /* Decorative nature image overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.1;
+            z-index: -1;
+        }
+        /* Profile card */
+        .profile-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0,40,0,0.1);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            border-left: 5px solid #ffb300;
+        }
+        .profile-info h2 {
+            color: #1b5e20;
+            margin-bottom: 10px;
+        }
+        .stars-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+        }
+        .stars-count {
+            font-weight: bold;
+            color: #ffb300;
+            font-size: 2rem;
+        }
+        .badge-info {
+            background: #e3f2fd;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #1565c0;
+        }
+        .progress-bar {
+            width: 200px;
+            height: 10px;
+            background: #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background: #ffb300;
+            width: 0%;
+            transition: width 0.3s;
+        }
+        /* Actions grid */
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        .action-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,40,0,0.15);
+        }
+        .action-card.completed {
+            background: #e8f5e9;
+            border-color: #2e7d32;
+        }
+        .action-card.completed::after {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            color: #2e7d32;
+            font-size: 1.5rem;
+            opacity: 0.3;
+        }
+        .action-icon {
+            font-size: 3rem;
+            color: #1b5e20;
+            margin-bottom: 15px;
+        }
+        .action-card h3 {
+            font-size: 1.5rem;
+            color: #1b5e20;
+            margin-bottom: 10px;
+        }
+        .action-card p {
+            color: #555;
+            font-size: 0.95rem;
+        }
+        /* Reset button */
+        .reset-btn {
+            background: #ffb300;
+            color: #1b5e20;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin: 20px 0;
+        }
+        .reset-btn:hover {
+            background: #ffa000;
+        }
+        /* Footer - same as main site */
+        footer {
+            background: #1b5e20;
+            color: white;
+            padding: 40px 20px 20px;
+            text-align: center;
+            margin-top: 40px;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        .footer-col {
+            flex: 1 1 200px;
+        }
+        .footer-col h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #ffb300;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        .footer-col ul {
+            list-style: none;
+        }
+        .footer-col li {
+            margin-bottom: 8px;
+        }
+        .footer-col a {
+            color: white;
+            text-decoration: none;
+        }
+        .social-icons span {
+            background: #2e7d32;
+            padding: 8px 12px;
+            border-radius: 4px;
+            margin: 0 5px;
+            display: inline-block;
+        }
+        .copyright {
+            border-top: 1px solid #6a9c6a;
+            padding-top: 20px;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 768px) {
+            .profile-card { flex-direction: column; align-items: flex-start; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">ClimatePortal</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="causes.html">Causes</a></li>
+                <li><a href="effects.html">Effects</a></li>
+                <li><a href="solutions.html">Solutions</a></li>
+                <li><a href="dashboard.php">Dashboard</a></li>
+                <li><a href="actions.php" class="active">Target</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="auth/logout.php" class="btn-logout">Logout (<?php echo htmlspecialchars($_SESSION['username']); ?>)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1 style="font-size: 3rem; color: #1b5e20; text-align: center; margin: 30px 0;">10 Things You Can Do Today</h1>
+        <p style="text-align: center; font-size: 1.2rem; max-width: 800px; margin: 0 auto;">Check off each action to earn stars. Collect 100 stars to unlock the Climate Hero badge, and 200 for the Golden Hero badge!</p>
+
+        <!-- Profile Card -->
+        <div class="profile-card" id="profileCard">
+            <div class="profile-info">
+                <h2>Your Progress</h2>
+                <div class="stars-container">
+                    <span class="stars-count" id="starCount">0</span>
+                    <i class="fas fa-star" style="color: #ffb300; font-size: 2rem;"></i>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+                </div>
+                <div class="badge-info" id="badgeDisplay">No badge yet</div>
+            </div>
+            <button class="reset-btn" id="resetBtn">Reset Progress</button>
+        </div>
+
+        <!-- Actions Grid -->
+        <div class="actions-grid" id="actionsGrid">
+            <!-- Actions will be generated by JavaScript -->
+        </div>
+
+        <p style="text-align: center; color: #555;">Click on any card to mark it completed. Stars are updated automatically.</p>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>ClimatePortal</h4>
+                <p>Empowering change through knowledge and action since 2015.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="causes.html">Causes</a></li>
+                    <li><a href="effects.html">Effects</a></li>
+                    <li><a href="solutions.html">Solutions</a></li>
+                    <li><a href="actions.php">Target</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <span>FB</span>
+                    <span>TW</span>
+                    <span>IG</span>
+                    <span>LI</span>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 Climate Portal. Every action counts.
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            // List of actions with icons and descriptions
+            const actions = [
+                { name: "Plant a Tree", icon: "fa-tree", description: "Trees absorb CO₂ and provide oxygen. Plant one in your garden or support reforestation." },
+                { name: "Reduce, Reuse, Recycle", icon: "fa-recycle", description: "Cut down waste by choosing reusable items and recycling properly." },
+                { name: "Use Public Transport", icon: "fa-bus", description: "Take the bus, train, or carpool to reduce your carbon footprint." },
+                { name: "Save Electricity", icon: "fa-lightbulb", description: "Turn off lights, unplug devices, and switch to energy-efficient appliances." },
+                { name: "Conserve Water", icon: "fa-water", description: "Fix leaks, take shorter showers, and use water-saving fixtures." },
+                { name: "Eat Less Meat", icon: "fa-carrot", description: "Livestock farming generates methane. Try meatless meals a few times a week." },
+                { name: "Support Renewable Energy", icon: "fa-solar-panel", description: "Choose green energy providers or install solar panels if possible." },
+                { name: "Educate Others", icon: "fa-chalkboard-user", description: "Share what you've learned about climate change with friends and family." },
+                { name: "Offset Your Carbon", icon: "fa-leaf", description: "Calculate your footprint and invest in certified carbon offset projects." },
+                { name: "Vote for Climate Action", icon: "fa-check-double", description: "Support leaders and policies that prioritize the environment." }
+            ];
+
+            const STORAGE_COMPLETED = 'climateActionsCompleted';
+            const STORAGE_STARS = 'climateStars';
+
+            const grid = document.getElementById('actionsGrid');
+            const starCountSpan = document.getElementById('starCount');
+            const progressFill = document.getElementById('progressFill');
+            const badgeDisplay = document.getElementById('badgeDisplay');
+            const resetBtn = document.getElementById('resetBtn');
+
+            let completed = new Array(actions.length).fill(false);
+            let totalStars = 0;
+
+            function loadState() {
+                const savedCompleted = localStorage.getItem(STORAGE_COMPLETED);
+                if (savedCompleted) {
+                    try {
+                        const parsed = JSON.parse(savedCompleted);
+                        if (Array.isArray(parsed) && parsed.length === actions.length) {
+                            completed = parsed;
+                        }
+                    } catch (e) {}
+                }
+                const savedStars = localStorage.getItem(STORAGE_STARS);
+                if (savedStars !== null) {
+                    totalStars = parseInt(savedStars, 10) || 0;
+                } else {
+                    totalStars = completed.filter(v => v).length;
+                }
+                const completedCount = completed.filter(v => v).length;
+                if (totalStars !== completedCount) {
+                    totalStars = completedCount;
+                    saveStars();
+                }
+            }
+
+            function saveCompleted() {
+                localStorage.setItem(STORAGE_COMPLETED, JSON.stringify(completed));
+            }
+
+            function saveStars() {
+                localStorage.setItem(STORAGE_STARS, totalStars.toString());
+            }
+
+            function updateUI() {
+                starCountSpan.textContent = totalStars;
+                const maxStars = 200;
+                const percent = Math.min((totalStars / maxStars) * 100, 100);
+                progressFill.style.width = percent + '%';
+
+                if (totalStars >= 200) {
+                    badgeDisplay.innerHTML = '<i class="fas fa-crown" style="color: #ffd700;"></i> Golden Climate Hero';
+                } else if (totalStars >= 100) {
+                    badgeDisplay.innerHTML = '<i class="fas fa-medal" style="color: #cd7f32;"></i> Climate Hero';
+                } else {
+                    badgeDisplay.innerHTML = 'No badge yet';
+                }
+
+                renderCards();
+            }
+
+            function renderCards() {
+                grid.innerHTML = '';
+                actions.forEach((action, index) => {
+                    const card = document.createElement('div');
+                    card.className = `action-card ${completed[index] ? 'completed' : ''}`;
+                    card.setAttribute('data-index', index);
+                    card.innerHTML = `
+                        <i class="fas ${action.icon} action-icon"></i>
+                        <h3>${action.name}</h3>
+                        <p>${action.description}</p>
+                    `;
+                    card.addEventListener('click', () => toggleAction(index));
+                    grid.appendChild(card);
+                });
+            }
+
+            function toggleAction(index) {
+                completed[index] = !completed[index];
+                totalStars += completed[index] ? 1 : -1;
+                if (totalStars < 0) totalStars = 0;
+                saveCompleted();
+                saveStars();
+                updateUI();
+            }
+
+            function resetProgress() {
+                if (confirm('Are you sure? This will erase all your completed actions and stars.')) {
+                    completed.fill(false);
+                    totalStars = 0;
+                    saveCompleted();
+                    saveStars();
+                    updateUI();
+                }
+            }
+
+            loadState();
+            updateUI();
+            resetBtn.addEventListener('click', resetProgress);
+        })();
+    </script>
+</body>
+</html>

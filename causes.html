@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Causes of Climate Change - Climate Portal</title>
+    <style>
+        /* Base reset and global styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* Header & Navbar (same as previous) */
+        header {
+            background: #1b5e20;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        nav a:hover, nav a.active {
+            background: #2e7d32;
+        }
+        .btn-login {
+            background: #ffb300;
+            color: #1b5e20 !important;
+            font-weight: bold;
+        }
+        /* Footer */
+        footer {
+            background: #1b5e20;
+            color: white;
+            padding: 40px 20px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        .footer-col {
+            flex: 1 1 200px;
+        }
+        .footer-col h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #ffb300;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        .footer-col ul {
+            list-style: none;
+        }
+        .footer-col li {
+            margin-bottom: 8px;
+        }
+        .footer-col a {
+            color: white;
+            text-decoration: none;
+        }
+        .social-icons span {
+            background: #2e7d32;
+            padding: 8px 12px;
+            border-radius: 4px;
+            margin: 0 5px;
+            display: inline-block;
+        }
+        .copyright {
+            border-top: 1px solid #6a9c6a;
+            padding-top: 20px;
+            font-size: 0.9rem;
+        }
+        /* Hero Section */
+        .causes-hero {
+            height: 50vh;
+            background-image: url('https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?ixlib=rb-1.2.1&auto=format&fit=crop&w=1440&q=80');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 40, 0, 0.65);
+        }
+        .hero-content {
+            position: relative;
+            color: white;
+            max-width: 800px;
+            padding: 20px;
+        }
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+        .hero-content p {
+            font-size: 1.5rem;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+        }
+        /* Intro Section */
+        .intro {
+            background: #f0f7f4;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        .intro h2 {
+            font-size: 2.5rem;
+            color: #1b5e20;
+            border-bottom: 4px solid #1b5e20;
+            display: inline-block;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        .intro p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #2d2d2d;
+        }
+        /* Filter Buttons */
+        .filter-section {
+            background: white;
+            padding: 40px 20px 0;
+            text-align: center;
+        }
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        .filter-btn {
+            background: transparent;
+            border: 2px solid #2e7d32;
+            color: #2e7d32;
+            padding: 10px 25px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: #2e7d32;
+            color: white;
+        }
+        /* Causes Grid */
+        .causes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 40px 20px 60px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        .cause-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0,40,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .cause-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,60,0,0.2);
+        }
+        .cause-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 5px solid #2e7d32;
+        }
+        .cause-card .card-content {
+            padding: 25px 20px;
+        }
+        .cause-card h3 {
+            font-size: 1.8rem;
+            color: #1b5e20;
+            margin-bottom: 10px;
+        }
+        .cause-card p {
+            color: #555;
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+        .cause-card .badge {
+            display: inline-block;
+            background: #e3f2fd;
+            color: #1565c0;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        /* Call to Action */
+        .cta {
+            background: #e3f2fd;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        .cta h2 {
+            font-size: 2.5rem;
+            color: #0d47a1;
+            margin-bottom: 20px;
+        }
+        .cta p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        .cta .btn {
+            background: #1b5e20;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            display: inline-block;
+            transition: background 0.3s;
+        }
+        .cta .btn:hover {
+            background: #2e7d32;
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .filter-buttons { gap: 10px; }
+            .filter-btn { padding: 8px 18px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">ClimatePortal</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="causes.html" class="active">Causes</a></li>
+                <li><a href="effects.html">Effects</a></li>
+                <li><a href="solutions.html">Solutions</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="auth/login.html" class="btn-login">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="causes-hero">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1>Causes of Climate Change</h1>
+                <p>Understanding the drivers behind global warming</p>
+            </div>
+        </section>
+
+        <!-- Intro -->
+        <section class="intro">
+            <div class="container">
+                <h2>Human Activities Are the Main Cause</h2>
+                <p>Since the Industrial Revolution, human activities have released large amounts of carbon dioxide and other greenhouse gases into the atmosphere, altering the Earth's climate. Below are the primary contributors.</p>
+            </div>
+        </section>
+
+        <!-- Filter Buttons -->
+        <section class="filter-section">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All Causes</button>
+                <button class="filter-btn" data-filter="energy">Energy</button>
+                <button class="filter-btn" data-filter="industry">Industry</button>
+                <button class="filter-btn" data-filter="agriculture">Agriculture</button>
+                <button class="filter-btn" data-filter="land">Land Use</button>
+                <button class="filter-btn" data-filter="waste">Waste</button>
+            </div>
+        </section>
+
+        <!-- Causes Grid -->
+        <section class="causes-grid" id="causesGrid">
+            <!-- Cause 1 - Deforestation (Land Use) -->
+            <div class="cause-card" data-category="land">
+                <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Deforestation">
+                <div class="card-content">
+                    <h3>Deforestation</h3>
+                    <p>Forests absorb CO₂; their destruction releases stored carbon and reduces Earth's capacity to regulate climate.</p>
+                    <span class="badge">Land Use</span>
+                </div>
+            </div>
+            <!-- Cause 2 - Fossil Fuels (Energy) -->
+            <div class="cause-card" data-category="energy">
+                <img src="images\fossil fuels.jpg" alt="Fossil Fuels">
+                <div class="card-content">
+                    <h3>Fossil Fuels</h3>
+                    <p>Burning coal, oil, and gas for electricity, heat, and transportation is the largest source of CO₂ emissions.</p>
+                    <span class="badge">Energy</span>
+                </div>
+            </div>
+            <!-- Cause 3 - Agriculture (Agriculture) -->
+            <div class="cause-card" data-category="agriculture">
+                <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Agriculture">
+                <div class="card-content">
+                    <h3>Agriculture</h3>
+                    <p>Livestock produce methane; rice paddies and fertilizer use release nitrous oxide and other potent greenhouse gases.</p>
+                    <span class="badge">Agriculture</span>
+                </div>
+            </div>
+            <!-- Cause 4 - Industrial Processes (Industry) -->
+            <div class="cause-card" data-category="industry">
+                <img src="https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Industrial emissions">
+                <div class="card-content">
+                    <h3>Industrial Processes</h3>
+                    <p>Cement, steel, and chemical production release CO₂ and other pollutants directly from chemical reactions.</p>
+                    <span class="badge">Industry</span>
+                </div>
+            </div>
+            <!-- Cause 5 - Waste Decomposition (Waste) -->
+            <div class="cause-card" data-category="waste">
+                <img src="https://images.unsplash.com/photo-1528323273322-d81458248d40?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Landfill">
+                <div class="card-content">
+                    <h3>Waste Decomposition</h3>
+                    <p>Organic waste in landfills decomposes anaerobically, releasing methane – a gas 25 times more potent than CO₂.</p>
+                    <span class="badge">Waste</span>
+                </div>
+            </div>
+            <!-- Cause 6 - Transportation (Energy) -->
+            <div class="cause-card" data-category="energy">
+                <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Traffic">
+                <div class="card-content">
+                    <h3>Transportation</h3>
+                    <p>Cars, trucks, ships, and planes burn fossil fuels, accounting for nearly a quarter of global CO₂ emissions.</p>
+                    <span class="badge">Energy</span>
+                </div>
+            </div>
+            <!-- Cause 7 - Energy Production (Energy) -->
+            <div class="cause-card" data-category="energy">
+                <img src="images\power plant.jpg" alt="Power plant">
+                <div class="card-content">
+                    <h3>Energy Production</h3>
+                    <p>Power plants burning coal, oil, or natural gas generate electricity but emit massive amounts of CO₂.</p>
+                    <span class="badge">Energy</span>
+                </div>
+            </div>
+            <!-- Cause 8 - Livestock (Agriculture) -->
+            <div class="cause-card" data-category="agriculture">
+                <img src="images\cattle.jpg" alt="Cattle">
+                <div class="card-content">
+                    <h3>Livestock Farming</h3>
+                    <p>Ruminants like cattle produce methane through enteric fermentation; manure management also releases emissions.</p>
+                    <span class="badge">Agriculture</span>
+                </div>
+            </div>
+            <!-- Cause 9 - Land Use Change (Land) -->
+            <div class="cause-card" data-category="land">
+                <img src="https://images.unsplash.com/photo-1586771107445-d3ca888129ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Land conversion">
+                <div class="card-content">
+                    <h3>Land Use Change</h3>
+                    <p>Converting forests, grasslands, and wetlands for agriculture or urban development releases stored carbon.</p>
+                    <span class="badge">Land Use</span>
+                </div>
+            </div>
+            <!-- Cause 10 - Manufacturing (Industry) -->
+            <div class="cause-card" data-category="industry">
+                <img src="https://images.unsplash.com/photo-1565106430482-8f6e74349ca1?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Factory">
+                <div class="card-content">
+                    <h3>Manufacturing</h3>
+                    <p>Production of goods like textiles, electronics, and machinery often relies on fossil fuels and emits greenhouse gases.</p>
+                    <span class="badge">Industry</span>
+                </div>
+            </div>
+            <!-- Cause 11 - Residential & Commercial (Energy) -->
+            <div class="cause-card" data-category="energy">
+                <img src="https://images.unsplash.com/photo-1554995207-c18c203602cb?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Buildings">
+                <div class="card-content">
+                    <h3>Buildings</h3>
+                    <p>Heating, cooling, and electricity use in homes and businesses contribute significantly to energy-related emissions.</p>
+                    <span class="badge">Energy</span>
+                </div>
+            </div>
+            <!-- Cause 12 - Refrigerants (Industry) -->
+            <div class="cause-card" data-category="industry">
+                <img src="images\air conditioning.webp" alt="Air conditioning">
+                <div class="card-content">
+                    <h3>Refrigerants</h3>
+                    <p>Fluorinated gases (F-gases) from air conditioning and refrigeration are extremely potent greenhouse gases.</p>
+                    <span class="badge">Industry</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="cta">
+            <div class="container">
+                <h2>Learn What You Can Do</h2>
+                <p>Understanding the causes is the first step. Explore solutions to reduce your carbon footprint and advocate for change.</p>
+                <a href="solutions.html" class="btn">Explore Solutions</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>ClimatePortal</h4>
+                <p>Empowering change through knowledge and action since 2015.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="causes.html">Causes</a></li>
+                    <li><a href="solutions.html">Solutions</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <span>FB</span>
+                    <span>TW</span>
+                    <span>IG</span>
+                    <span>LI</span>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 Climate Portal. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- JavaScript for Filtering and Hover Effects -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const cards = document.querySelectorAll('.cause-card');
+
+            // Filter function
+            function filterCards(category) {
+                cards.forEach(card => {
+                    const cardCategory = card.getAttribute('data-category');
+                    if (category === 'all' || cardCategory === category) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            }
+
+            // Add click event to filter buttons
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    const filterValue = this.getAttribute('data-filter');
+                    filterCards(filterValue);
+                });
+            });
+
+            // Optional: Add hover animation via JS (already in CSS, but we can log)
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    // CSS handles the transform, but we can add a little extra
+                });
+            });
+
+            // Smooth scroll for anchor links (if any)
+        });
+    </script>
+</body>
+</html>

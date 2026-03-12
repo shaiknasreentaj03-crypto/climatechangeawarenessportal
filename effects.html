@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Effects of Climate Change - Climate Portal</title>
+    <style>
+        /* Base reset and global styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* Header & Navbar (same as previous) */
+        header {
+            background: #1b5e20;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        nav a:hover, nav a.active {
+            background: #2e7d32;
+        }
+        .btn-login {
+            background: #ffb300;
+            color: #1b5e20 !important;
+            font-weight: bold;
+        }
+        /* Footer */
+        footer {
+            background: #1b5e20;
+            color: white;
+            padding: 40px 20px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        .footer-col {
+            flex: 1 1 200px;
+        }
+        .footer-col h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #ffb300;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        .footer-col ul {
+            list-style: none;
+        }
+        .footer-col li {
+            margin-bottom: 8px;
+        }
+        .footer-col a {
+            color: white;
+            text-decoration: none;
+        }
+        .social-icons span {
+            background: #2e7d32;
+            padding: 8px 12px;
+            border-radius: 4px;
+            margin: 0 5px;
+            display: inline-block;
+        }
+        .copyright {
+            border-top: 1px solid #6a9c6a;
+            padding-top: 20px;
+            font-size: 0.9rem;
+        }
+        /* Hero Section */
+        .effects-hero {
+            height: 50vh;
+            background-image: url('https://images.unsplash.com/photo-1564053050991-9bb2daf6c3e2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1440&q=80');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 40, 0, 0.65);
+        }
+        .hero-content {
+            position: relative;
+            color: white;
+            max-width: 800px;
+            padding: 20px;
+        }
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+        .hero-content p {
+            font-size: 1.5rem;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+        }
+        /* Intro Section */
+        .intro {
+            background: #f0f7f4;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        .intro h2 {
+            font-size: 2.5rem;
+            color: #1b5e20;
+            border-bottom: 4px solid #1b5e20;
+            display: inline-block;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        .intro p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #2d2d2d;
+        }
+        /* Filter Buttons */
+        .filter-section {
+            background: white;
+            padding: 40px 20px 0;
+            text-align: center;
+        }
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        .filter-btn {
+            background: transparent;
+            border: 2px solid #2e7d32;
+            color: #2e7d32;
+            padding: 10px 25px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: #2e7d32;
+            color: white;
+        }
+        /* Effects Grid */
+        .effects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            padding: 40px 20px 60px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        .effect-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0,40,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .effect-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,60,0,0.2);
+        }
+        .effect-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-bottom: 5px solid #2e7d32;
+        }
+        .effect-card .card-content {
+            padding: 25px 20px;
+        }
+        .effect-card h3 {
+            font-size: 1.8rem;
+            color: #1b5e20;
+            margin-bottom: 10px;
+        }
+        .effect-card p {
+            color: #555;
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+        .effect-card .badge {
+            display: inline-block;
+            background: #e3f2fd;
+            color: #1565c0;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        /* Call to Action */
+        .cta {
+            background: #e3f2fd;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        .cta h2 {
+            font-size: 2.5rem;
+            color: #0d47a1;
+            margin-bottom: 20px;
+        }
+        .cta p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        .cta .btn {
+            background: #1b5e20;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            display: inline-block;
+            transition: background 0.3s;
+        }
+        .cta .btn:hover {
+            background: #2e7d32;
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .filter-buttons { gap: 10px; }
+            .filter-btn { padding: 8px 18px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">ClimatePortal</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="causes.html">Causes</a></li>
+                <li><a href="effects.html" class="active">Effects</a></li>
+                <li><a href="solutions.html">Solutions</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="auth/login.html" class="btn-login">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="effects-hero">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1>Effects of Climate Change</h1>
+                <p>The visible impacts on our planet and lives</p>
+            </div>
+        </section>
+
+        <!-- Intro -->
+        <section class="intro">
+            <div class="container">
+                <h2>Already Happening, Everywhere</h2>
+                <p>Climate change is not a distant threat—it is already affecting every region on Earth. Here are some of the most significant effects, with evidence visible today.</p>
+            </div>
+        </section>
+
+        <!-- Filter Buttons -->
+        <section class="filter-section">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All Effects</button>
+                <button class="filter-btn" data-filter="temperature">Temperature</button>
+                <button class="filter-btn" data-filter="water">Water</button>
+                <button class="filter-btn" data-filter="weather">Extreme Weather</button>
+                <button class="filter-btn" data-filter="ecosystems">Ecosystems</button>
+                <button class="filter-btn" data-filter="oceans">Oceans</button>
+            </div>
+        </section>
+
+        <!-- Effects Grid -->
+        <section class="effects-grid" id="effectsGrid">
+            <!-- Effect 1 - Rising Temperatures (Temperature) -->
+            <div class="effect-card" data-category="temperature">
+                <img src="images\hot desert.jpg" alt="Hot desert">
+                <div class="card-content">
+                    <h3>Rising Temperatures</h3>
+                    <p>Global average temperature has increased by 1.2°C since pre-industrial times, leading to more frequent heatwaves.</p>
+                    <span class="badge">Temperature</span>
+                </div>
+            </div>
+            <!-- Effect 2 - Melting Glaciers (Water) -->
+            <div class="effect-card" data-category="water">
+                <img src="images/glacier.webp" alt="Melting glacier">
+                <div class="card-content">
+                    <h3>Melting Glaciers</h3>
+                    <p>Glaciers worldwide are retreating at unprecedented rates, threatening freshwater supplies for billions.</p>
+                    <span class="badge">Water</span>
+                </div>
+            </div>
+            <!-- Effect 3 - Sea Level Rise (Water) -->
+            <div class="effect-card" data-category="water">
+                <img src="images\Sea level.png" alt="Coastal flooding">
+                <div class="card-content">
+                    <h3>Sea Level Rise</h3>
+                    <p>Thermal expansion and melting ice have raised sea levels by about 20 cm since 1900, increasing coastal flooding.</p>
+                    <span class="badge">Water</span>
+                </div>
+            </div>
+            <!-- Effect 4 - Extreme Heatwaves (Temperature) -->
+            <div class="effect-card" data-category="temperature">
+                <img src="images\heat waves.jpg" alt="Heatwave">
+                <div class="card-content">
+                    <h3>Extreme Heatwaves</h3>
+                    <p>Heatwaves are becoming more frequent and intense, causing health emergencies and crop failures.</p>
+                    <span class="badge">Temperature</span>
+                </div>
+            </div>
+            <!-- Effect 5 - Wildfires (Weather) -->
+            <div class="effect-card" data-category="weather">
+                <img src="https://images.unsplash.com/photo-1547234935-80c7145ec969?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Forest fire">
+                <div class="card-content">
+                    <h3>Wildfires</h3>
+                    <p>Hotter, drier conditions have lengthened fire seasons and increased the area burned by wildfires.</p>
+                    <span class="badge">Extreme Weather</span>
+                </div>
+            </div>
+            <!-- Effect 6 - Floods (Water) -->
+            <div class="effect-card" data-category="water">
+                <img src="images\floods.avif" alt="Flood">
+                <div class="card-content">
+                    <h3>Floods</h3>
+                    <p>Heavy rainfall and storm surges are causing more frequent and severe flooding in many regions.</p>
+                    <span class="badge">Water</span>
+                </div>
+            </div>
+            <!-- Effect 7 - Droughts (Water) -->
+            <div class="effect-card" data-category="water">
+                <img src="images\droughts.jpg" alt="Dry cracked earth">
+                <div class="card-content">
+                    <h3>Droughts</h3>
+                    <p>Prolonged droughts are becoming more common, affecting agriculture and water availability.</p>
+                    <span class="badge">Water</span>
+                </div>
+            </div>
+            <!-- Effect 8 - Ocean Acidification (Oceans) -->
+            <div class="effect-card" data-category="oceans">
+                <img src="https://images.unsplash.com/photo-1546026423-cc4642628d2b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Coral bleaching">
+                <div class="card-content">
+                    <h3>Ocean Acidification</h3>
+                    <p>CO₂ absorbed by oceans forms carbonic acid, harming shellfish, corals, and marine life.</p>
+                    <span class="badge">Oceans</span>
+                </div>
+            </div>
+            <!-- Effect 9 - Biodiversity Loss (Ecosystems) -->
+            <div class="effect-card" data-category="ecosystems">
+                <img src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Polar bear">
+                <div class="card-content">
+                    <h3>Biodiversity Loss</h3>
+                    <p>Many species face extinction due to habitat loss, changing climates, and disrupted ecosystems.</p>
+                    <span class="badge">Ecosystems</span>
+                </div>
+            </div>
+            <!-- Effect 10 - Stronger Hurricanes (Weather) -->
+            <div class="effect-card" data-category="weather">
+                <img src="images\super-strong-hurricanes.webp" alt="Hurricane from space">
+                <div class="card-content">
+                    <h3>Stronger Hurricanes</h3>
+                    <p>Warmer ocean waters fuel more intense tropical storms with heavier rainfall and higher wind speeds.</p>
+                    <span class="badge">Extreme Weather</span>
+                </div>
+            </div>
+            <!-- Effect 11 - Coral Bleaching (Oceans) -->
+            <div class="effect-card" data-category="oceans">
+                <img src="https://images.unsplash.com/photo-1583212292454-1fe6229603b7?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Bleached coral">
+                <div class="card-content">
+                    <h3>Coral Bleaching</h3>
+                    <p>Rising ocean temperatures cause corals to expel symbiotic algae, leading to widespread bleaching and death.</p>
+                    <span class="badge">Oceans</span>
+                </div>
+            </div>
+            <!-- Effect 12 - Permafrost Thaw (Temperature) -->
+            <div class="effect-card" data-category="temperature">
+                <img src="images\permafrost thaw.jpg" alt="Tundra">
+                <div class="card-content">
+                    <h3>Permafrost Thaw</h3>
+                    <p>Thawing permafrost releases methane and CO₂, creating a dangerous feedback loop.</p>
+                    <span class="badge">Temperature</span>
+                </div>
+            </div>
+            <!-- Effect 13 - Food Insecurity (Agriculture) but we'll put under Ecosystems -->
+            <div class="effect-card" data-category="ecosystems">
+                <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Dry crops">
+                <div class="card-content">
+                    <h3>Crop Failures</h3>
+                    <p>Extreme weather and changing seasons reduce agricultural yields, threatening food security.</p>
+                    <span class="badge">Ecosystems</span>
+                </div>
+            </div>
+            <!-- Effect 14 - Health Impacts (Human) but we'll put under Temperature maybe -->
+            <div class="effect-card" data-category="temperature">
+                <img src="images\hot desert.jpg" alt="Heat stress">
+                <div class="card-content">
+                    <h3>Health Impacts</h3>
+                    <p>Heat-related illnesses, spread of infectious diseases, and respiratory problems from poor air quality.</p>
+                    <span class="badge">Temperature</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="cta">
+            <div class="container">
+                <h2>The Time to Act is Now</h2>
+                <p>These effects are already disrupting lives and ecosystems. But we can still mitigate the worst impacts.</p>
+                <a href="solutions.html" class="btn">Explore Solutions</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>ClimatePortal</h4>
+                <p>Empowering change through knowledge and action since 2015.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="causes.html">Causes</a></li>
+                    <li><a href="effects.html">Effects</a></li>
+                    <li><a href="solutions.html">Solutions</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <span>FB</span>
+                    <span>TW</span>
+                    <span>IG</span>
+                    <span>LI</span>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 Climate Portal. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- JavaScript for Filtering -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const cards = document.querySelectorAll('.effect-card');
+
+            // Filter function
+            function filterCards(category) {
+                cards.forEach(card => {
+                    const cardCategory = card.getAttribute('data-category');
+                    if (category === 'all' || cardCategory === category) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            }
+
+            // Add click event to filter buttons
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    const filterValue = this.getAttribute('data-filter');
+                    filterCards(filterValue);
+                });
+            });
+
+            // Optional: Add a little extra hover effect via JS (CSS already handles)
+        });
+    </script>
+</body>
+</html>
